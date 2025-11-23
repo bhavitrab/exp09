@@ -27,17 +27,49 @@ Here, Qtt & Qt+1t+1 are present state & next state respectively. So, T flip-flop
 From the above characteristic table, we can directly write the next state equation as Q(t+1)=T′Q(t)+TQ(t)′ ⇒Q(t+1)=T⊕Q(t)
 
 **Procedure**
+1: Type the program in Quartus software.
 
-/* write all the steps invloved */
+2: Compile and run the program.
 
+3: Generate the RTL schematic and save the logic diagram.
+
+4: Create nodes for inputs and outputs to generate the timing diagram.
+
+5: For different input combinations generate the timing diagram.
 **PROGRAM**
 
-/* Program for flipflops and verify its truth table in quartus using Verilog programming. Developed by: RegisterNumber:
-*/
+Program for flipflops and verify its truth table in quartus using Verilog programming.
+ 
+
+Developed by:BHAVITRA B RegisterNumber:25012160
+```
+module t_ff (
+    input  wire clk, rst, T,
+    output reg Q 	  
+);
+
+  initial begin
+     Q<=1'b0;
+	 end
+  
+  
+	 always @(posedge clk or posedge rst) begin
+	
+        if (rst)
+            Q <= 1'b0;       // Reset
+        else if (T)
+            Q <= ~Q;         // Toggle if T=1
+        else
+            Q <= Q;          // Hold if T=0
+    end
+endmodule
+```
 
 **RTL LOGIC FOR FLIPFLOPS**
+![alt text](<Screenshot 2025-11-21 211025.png>)
 
 **TIMING DIGRAMS FOR FLIP FLOPS**
+![alt text](<Screenshot 2025-11-23 160456.png>)
 
 **RESULTS**
-](https://github.com/bhavitrab/exp08.git)
+T flipflop using verilog and validating their functionality is verified using their functional tables.
